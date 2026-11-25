@@ -1111,6 +1111,36 @@ button.address-block-summary {
     vertical-align: middle;
 }
 
+.reading-capture-example-header {
+    width: 1%;
+    white-space: nowrap;
+}
+
+.reading-capture-example-cell {
+    width: 1%;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.reading-capture-example-button {
+    padding: 0.25rem 0.55rem;
+    font-size: 0.9rem;
+}
+
+.reading-capture-example-section-label {
+    margin: 0.75rem 0 0.35rem;
+    font-weight: 600;
+}
+
+.reading-capture-example-section-label:first-of-type {
+    margin-top: 0;
+}
+
+.reading-capture-example-list {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
 .unit-suffix {
     color: #5b6b7c;
     white-space: nowrap;
