@@ -1136,9 +1136,19 @@ button.address-block-summary {
     margin-top: 0;
 }
 
-.reading-capture-example-list {
-    margin: 0;
-    padding-left: 1.2rem;
+.reading-capture-example-table-scroll {
+    margin: 0 0 0.35rem;
+}
+
+.reading-capture-example-table {
+    width: 100%;
+}
+
+.reading-capture-example-change-marker {
+    width: 1%;
+    white-space: nowrap;
+    color: #5b6b7c;
+    font-weight: 600;
 }
 
 .unit-suffix {
