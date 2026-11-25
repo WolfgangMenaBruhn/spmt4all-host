@@ -1127,6 +1127,21 @@ button.address-block-summary {
     font-size: 0.9rem;
 }
 
+.reading-editor-footer-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.reading-editor-footer-primary-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
 .reading-capture-example-dialog {
     width: min(48rem, 96vw);
     max-width: min(48rem, 96vw);
