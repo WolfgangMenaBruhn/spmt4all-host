@@ -1098,6 +1098,18 @@ button.address-block-summary {
     vertical-align: middle;
 }
 
+.meter-list-header {
+    white-space: nowrap;
+}
+
+.meter-list-header-label {
+    margin-right: 0.15rem;
+}
+
+.meter-list-header .type-picker-info-button {
+    vertical-align: middle;
+}
+
 .reading-reset-header {
     white-space: nowrap;
     vertical-align: bottom;
