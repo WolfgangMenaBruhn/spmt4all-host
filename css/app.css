@@ -1084,8 +1084,18 @@ button.address-block-summary {
     vertical-align: bottom;
 }
 
+.reading-unknown-header-text {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 0.15rem;
+}
+
 .reading-unknown-header-line {
     display: block;
+}
+
+.reading-unknown-header .type-picker-info-button {
+    vertical-align: middle;
 }
 
 .reading-reset-header {
