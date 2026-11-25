@@ -111,6 +111,52 @@ html, body {
     flex-wrap: wrap;
     gap: 0.5rem;
     margin: 0.75rem 0;
+    align-items: flex-end;
+}
+
+.toolbar .checkbox-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0;
+    padding-bottom: 0.35rem;
+    white-space: normal;
+}
+
+.toolbar-readings-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.toolbar-readings-filter-year {
+    display: inline-flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+}
+
+.toolbar-readings-filter-neighbor {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-bottom: 0;
+}
+
+.toolbar-readings-filter-capture {
+    flex: 0 0 auto;
+    margin-left: auto;
+}
+
+.overwrite-conflict-list {
+    margin: 0.75rem 0;
+    padding-left: 1.25rem;
+}
+
+.overwrite-conflict-list li {
+    margin: 0.25rem 0;
 }
 
 .cost-period-list {
@@ -495,6 +541,40 @@ button.address-block-summary {
 
 .rental-unit-editor-dialog {
     min-height: min(32rem, 85vh);
+}
+
+.rental-unit-editor-dialog > .overlay-dialog-body {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.rental-unit-editor-dialog .overlay-title,
+.rental-unit-editor-dialog > .overlay-dialog-body > .tab-bar {
+    flex: 0 0 auto;
+}
+
+.rental-unit-editor-tab-panel {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+}
+
+.rental-unit-editor-readings {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.rental-unit-editor-readings .toolbar-readings-filter {
+    flex: 0 0 auto;
+}
+
+.rental-unit-reading-history-scroll {
+    flex: 1 1 auto;
+    flex-shrink: 1;
+    min-height: 8rem;
+    overflow: auto;
 }
 
 /* Mieter editor inside the Mietobjekt dialog: assignment table needs more horizontal room. */
@@ -985,6 +1065,29 @@ button.address-block-summary {
     min-width: 0;
 }
 
+.reading-capture-stand {
+    width: auto;
+}
+
+.reading-capture-stand-input,
+.reading-capture-table .reading-capture-stand > input {
+    box-sizing: border-box;
+    flex: 0 0 6rem;
+    width: 6rem;
+    min-width: 6rem;
+    max-width: 6rem;
+}
+
+.reading-unknown-header {
+    white-space: normal;
+    line-height: 1.2;
+    vertical-align: bottom;
+}
+
+.reading-unknown-header-line {
+    display: block;
+}
+
 .unit-suffix {
     color: #5b6b7c;
     white-space: nowrap;
@@ -1077,6 +1180,30 @@ button.address-block-summary {
     margin-top: 0;
     line-height: 1;
     font-size: 1rem;
+}
+
+.row-actions-col {
+    width: 4.5rem;
+    min-width: 4.5rem;
+}
+
+.row-actions {
+    display: flex;
+    flex-wrap: nowrap;
+    flex-direction: row;
+    gap: 0.15rem;
+    justify-content: flex-end;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.row-actions .icon-button {
+    flex: 0 0 auto;
+    width: 2rem;
+    min-width: 2rem;
+    padding: 0.25rem 0;
+    margin: 0;
+    line-height: 1;
 }
 
 .area-input {
