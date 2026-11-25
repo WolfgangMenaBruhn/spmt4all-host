@@ -1088,6 +1088,19 @@ button.address-block-summary {
     display: block;
 }
 
+.reading-reset-header {
+    white-space: nowrap;
+    vertical-align: bottom;
+}
+
+.reading-reset-header-label {
+    margin-right: 0.15rem;
+}
+
+.reading-reset-header .type-picker-info-button {
+    vertical-align: middle;
+}
+
 .unit-suffix {
     color: #5b6b7c;
     white-space: nowrap;
