@@ -1127,6 +1127,11 @@ button.address-block-summary {
     font-size: 0.9rem;
 }
 
+.reading-capture-example-dialog {
+    width: min(48rem, 96vw);
+    max-width: min(48rem, 96vw);
+}
+
 .reading-capture-example-section-label {
     margin: 0.75rem 0 0.35rem;
     font-weight: 600;
@@ -1138,10 +1143,18 @@ button.address-block-summary {
 
 .reading-capture-example-table-scroll {
     margin: 0 0 0.35rem;
+    overflow-x: visible;
 }
 
 .reading-capture-example-table {
     width: 100%;
+    min-width: 0;
+    table-layout: auto;
+}
+
+.reading-capture-example-table th,
+.reading-capture-example-table td {
+    white-space: nowrap;
 }
 
 .reading-capture-example-change-marker {
