@@ -145,9 +145,39 @@ html, body {
     padding-bottom: 0;
 }
 
-.toolbar-readings-filter-capture {
+.toolbar-readings-filter-filter {
     flex: 0 0 auto;
     margin-left: auto;
+}
+
+.toolbar-readings-filter-capture {
+    flex: 0 0 auto;
+}
+
+.unit-reading-meter-filter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.5rem 0 0.75rem;
+}
+
+.unit-reading-meter-filter-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.unit-reading-meter-filter-list .checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.unit-reading-meter-filter-inactive {
+    color: #555;
 }
 
 .overwrite-conflict-list {
@@ -1066,16 +1096,52 @@ button.address-block-summary {
 }
 
 .reading-capture-stand {
+    align-items: center;
     width: auto;
+}
+
+.reading-capture-value-range-info {
+    flex: 0 0 auto;
+    margin-left: 0.1rem;
 }
 
 .reading-capture-stand-input,
 .reading-capture-table .reading-capture-stand > input {
     box-sizing: border-box;
-    flex: 0 0 6rem;
-    width: 6rem;
-    min-width: 6rem;
-    max-width: 6rem;
+    flex: 0 0 5.25rem;
+    width: 5.25rem;
+    min-width: 5.25rem;
+    max-width: 5.25rem;
+}
+
+.reading-capture-table {
+    table-layout: auto;
+    width: 100%;
+}
+
+.reading-capture-table th,
+.reading-capture-table td {
+    padding: 0.35rem 0.4rem;
+    vertical-align: middle;
+}
+
+.reading-capture-active-header,
+.reading-capture-active-cell {
+    width: 1%;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.table-scroll:has(.reading-capture-table) {
+    overflow-x: hidden;
+}
+
+.reading-capture-table input[data-testid$="-new-serial"],
+.reading-capture-table input[data-testid$="-new-start"] {
+    box-sizing: border-box;
+    max-width: 7rem;
+    width: 100%;
+    min-width: 0;
 }
 
 .reading-unknown-header {
@@ -1110,6 +1176,32 @@ button.address-block-summary {
     vertical-align: middle;
 }
 
+.reading-billing-relevant-header {
+    text-align: center;
+    width: 3.25rem;
+}
+
+.reading-billing-relevant-glyph {
+    display: inline-flex;
+    vertical-align: middle;
+    margin-right: 0.1rem;
+}
+
+.reading-billing-relevant-icon {
+    width: 1.15rem;
+    height: 1.15rem;
+}
+
+.reading-billing-relevant-cell {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.reading-billing-relevant-no {
+    color: #666;
+    font-weight: 600;
+}
+
 .reading-reset-header {
     white-space: nowrap;
     vertical-align: bottom;
@@ -1121,6 +1213,29 @@ button.address-block-summary {
 
 .reading-reset-header .type-picker-info-button {
     vertical-align: middle;
+}
+
+.reading-zeitbezug-header {
+    white-space: nowrap;
+    vertical-align: bottom;
+}
+
+.reading-zeitbezug-header-label {
+    margin-right: 0.15rem;
+}
+
+.reading-zeitbezug-header .type-picker-info-button {
+    vertical-align: middle;
+}
+
+.reading-zeitbezug-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+}
+
+.reading-zeitbezug-label-text {
+    margin-right: 0.05rem;
 }
 
 .reading-capture-example-header {
