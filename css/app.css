@@ -564,6 +564,13 @@ button.address-block-summary {
     margin-top: 0.25rem;
 }
 
+.tab-bar .tab-with-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    flex: 0 0 auto;
+}
+
 .overlay-dialog-wide {
     width: min(72rem, 98%);
     max-width: min(72rem, 98%);
@@ -998,6 +1005,41 @@ button.address-block-summary {
     font-size: 0.95rem;
     line-height: 1.45;
     white-space: pre-line;
+}
+
+/* HTML bodies (Haupt-WMZ etc.): ignore source newlines; keep tight paragraph/list spacing. */
+.type-picker-info-explanation:has(p),
+.type-picker-info-explanation:has(ul) {
+    white-space: normal;
+}
+
+.type-picker-info-explanation p {
+    margin: 0.35rem 0;
+}
+
+.type-picker-info-explanation p:first-child {
+    margin-top: 0;
+}
+
+.type-picker-info-explanation p:last-child {
+    margin-bottom: 0;
+}
+
+.type-picker-info-explanation ul {
+    margin: 0.2rem 0 0.45rem;
+    padding-left: 1.25rem;
+}
+
+.type-picker-info-explanation li {
+    margin: 0.15rem 0;
+}
+
+.type-picker-info-explanation li:first-child {
+    margin-top: 0;
+}
+
+.type-picker-info-explanation li:last-child {
+    margin-bottom: 0;
 }
 
 .type-picker-info-example-label {
