@@ -23,6 +23,25 @@ window.excelInterop = {
         return false;
     },
 
+    /**
+     * True when this WASM instance runs inside an Office dialog (messageParent available)
+     * or the URL is a /dialog/ route (browser preview of Main).
+     */
+    isDialogContext() {
+        try {
+            if (typeof Office !== "undefined"
+                && Office.context
+                && Office.context.ui
+                && typeof Office.context.ui.messageParent === "function") {
+                return true;
+            }
+        } catch {
+            // Office.context can throw before ready.
+        }
+
+        return window.location.pathname.toLowerCase().includes("/dialog/");
+    },
+
     start() {
         this._nativePushState = window.history.pushState.bind(window.history);
         this._nativeReplaceState = window.history.replaceState.bind(window.history);
@@ -223,6 +242,25 @@ window.excelInterop = {
             }
 
             await context.sync();
+        });
+    },
+
+    /**
+     * Saves the workbook file (ExcelApi Workbook.save). Used after durable Speichern.
+     * Deferred so Speichern can close overlays before Excel runs save (save can stall
+     * while an Office dialog is mid messageParent round-trip).
+     */
+    saveWorkbook() {
+        if (typeof Excel === "undefined") {
+            return Promise.reject(new Error("Excel ist nicht verfügbar."));
+        }
+
+        return new Promise((resolve, reject) => {
+            setTimeout(() => {
+                Excel.run(async (context) => {
+                    context.workbook.save(Excel.SaveBehavior.save);
+                }).then(resolve, reject);
+            }, 0);
         });
     },
 

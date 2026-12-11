@@ -2059,3 +2059,72 @@ input[type="checkbox"] {
     border-top: 2px solid #1a1a1a;
     font-size: 1.05rem;
 }
+
+.task-pane-host-shell,
+.main-dialog-shell {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.task-pane-host-main,
+.main-dialog-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    padding: 0.75rem 1rem 1rem;
+}
+
+.task-pane-host-copy {
+    margin: 0 0 0.75rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.main-dialog-header {
+    flex: 0 0 auto;
+    border-bottom: 1px solid #d0d7de;
+    background: #fff;
+    padding: 0.35rem 0.75rem 0;
+}
+
+.main-dialog-registers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.5rem;
+    align-items: center;
+}
+
+/* Full editor opened as overlay inside Main: keep dialog-shell structure, size like a window. */
+.main-editor-shell {
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    width: min(96vw, 80rem);
+    max-width: 96vw;
+    height: min(92vh, 56rem);
+    max-height: 92vh;
+    padding: 1rem 1.25rem 0;
+    overflow: hidden;
+}
+
+.main-editor-shell > .dialog-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+}
+
+.main-editor-shell > .dialog-footer {
+    flex: 0 0 auto;
+    margin-top: 0;
+    padding: 0.75rem 0 1rem;
+}
+
+.overlay:has(.main-editor-shell) {
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
