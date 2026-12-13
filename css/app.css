@@ -1604,6 +1604,7 @@ textarea {
 
 .error {
     color: #a40000;
+    white-space: pre-line;
 }
 
 label > .hint,
