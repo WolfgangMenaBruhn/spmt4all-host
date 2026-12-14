@@ -6,7 +6,7 @@
   xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
   xsi:type="TaskPaneApp">
   <Id>1c1b310e-a7bd-4477-ac87-b22bd04c8416</Id>
-  <Version>1.17.2.0</Version>
+  <Version>1.18.15.0</Version>
   <ProviderName>Mannasoft</ProviderName>
   <DefaultLocale>de-DE</DefaultLocale>
   <DisplayName DefaultValue="Nebenkostenabrechnung" />
@@ -22,7 +22,7 @@
   </Hosts>
   <Requirements>
     <Sets DefaultMinVersion="1.1">
-      <Set Name="ExcelApi" MinVersion="1.9" />
+      <Set Name="ExcelApi" MinVersion="1.11" />
     </Sets>
   </Requirements>
   <DefaultSettings>

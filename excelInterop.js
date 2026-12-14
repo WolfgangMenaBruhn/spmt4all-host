@@ -245,24 +245,6 @@ window.excelInterop = {
         });
     },
 
-    /**
-     * Saves the workbook file (ExcelApi Workbook.save). Used after durable Speichern.
-     * Deferred so Speichern can close overlays before Excel runs save (save can stall
-     * while an Office dialog is mid messageParent round-trip).
-     */
-    saveWorkbook() {
-        if (typeof Excel === "undefined") {
-            return Promise.reject(new Error("Excel ist nicht verfügbar."));
-        }
-
-        return new Promise((resolve, reject) => {
-            setTimeout(() => {
-                Excel.run(async (context) => {
-                    context.workbook.save(Excel.SaveBehavior.save);
-                }).then(resolve, reject);
-            }, 0);
-        });
-    },
 
     /**
      * Sets visibility of an existing named sheet (visible vs veryHidden).
@@ -297,6 +279,8 @@ window.excelInterop = {
             this._dialog = null;
         }
 
+        this._dialogDotNetRef = dotNetRef;
+
         return new Promise((resolve, reject) => {
             Office.context.ui.displayDialogAsync(
                 url,
@@ -316,7 +300,7 @@ window.excelInterop = {
                     });
                     this._dialog.addEventHandler(Office.EventType.DialogEventReceived, () => {
                         this._dialog = null;
-                        dotNetRef.invokeMethodAsync("OnDialogClosed");
+                        this._notifyDialogClosed(dotNetRef);
                     });
                     resolve();
                 });
@@ -331,13 +315,31 @@ window.excelInterop = {
         this._dialog.messageChild(message);
     },
 
+    /**
+     * Closes the Office dialog. Always notifies Blazor OnDialogClosed — programmatic
+     * dialog.close() often skips DialogEventReceived on desktop Excel.
+     */
     closeDialog() {
-        if (!this._dialog) {
+        if (this._dialog) {
+            this._dialog.close();
+            this._dialog = null;
+        }
+
+        this._notifyDialogClosed(this._dialogDotNetRef);
+    },
+
+    _notifyDialogClosed(dotNetRef) {
+        const ref = dotNetRef || this._dialogDotNetRef;
+        this._dialogDotNetRef = null;
+        if (!ref) {
             return;
         }
 
-        this._dialog.close();
-        this._dialog = null;
+        try {
+            ref.invokeMethodAsync("OnDialogClosed");
+        } catch (e) {
+            // Host may already be disposed.
+        }
     },
 
     /**
