@@ -1587,6 +1587,10 @@ textarea {
     resize: vertical;
 }
 
+textarea.remarks-compact {
+    min-height: 2.75rem;
+}
+
 .link-button {
     background: none;
     border: none;
