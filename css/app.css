@@ -2133,3 +2133,24 @@ input[type="checkbox"] {
     justify-content: center;
     padding: 1rem;
 }
+
+.lock-status-col {
+    width: 1.75rem;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.lock-status-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+}
+
+.settlement-lock-banner {
+    margin: 0 0 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #f59e0b;
+    background: #fffbeb;
+    color: #92400e;
+}
