@@ -74,6 +74,37 @@ html, body {
     min-width: 0;
 }
 
+.app-main:has(> .list-page),
+.main-dialog-body:has(> .list-page) {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.list-page {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    max-width: 100%;
+}
+
+.list-page-chrome {
+    flex: 0 0 auto;
+}
+
+.list-page-chrome h1 {
+    margin-top: 0;
+}
+
+.list-page-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
 .page {
     padding: 1rem;
     width: 100%;
@@ -126,6 +157,21 @@ html, body {
     gap: 0.5rem;
     margin: 0.75rem 0;
     align-items: flex-end;
+}
+
+/* Nested settings lists still scroll inside dialog/overlay bodies.
+   Keep the list toolbar reachable without pinning every nested period toolbar. */
+.tab-panel > .toolbar,
+.tab-panel > .toolbar-readings-filter,
+.rental-unit-editor-tab-panel > .toolbar,
+.rental-unit-editor-tab-panel > .toolbar-readings-filter,
+.overlay-dialog-body > .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #fff;
+    padding-top: 0.15rem;
+    padding-bottom: 0.15rem;
 }
 
 .toolbar .checkbox-inline {
