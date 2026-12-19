@@ -458,6 +458,251 @@ window.excelInterop = {
         if (!ok) {
             throw new Error("Zwischenablage nicht verfügbar.");
         }
+    },
+
+    _pickedDirectoryHandle: null,
+    _pendingSavePick: null,
+    pdfSaveHook: null,
+
+    /**
+     * Binds Abrechnungen als PDF so the folder picker opens inside the click, before Blazor continues.
+     */
+    bindPdfExportButton(button, dotNetRef) {
+        if (!button || button.dataset.pdfBound === "1") {
+            return;
+        }
+
+        button.dataset.pdfBound = "1";
+        button.addEventListener("click", async () => {
+            if (button.disabled || button.dataset.pdfBusy === "1") {
+                return;
+            }
+
+            button.dataset.pdfBusy = "1";
+            try {
+                const pick = await this.pickSaveDirectory();
+                await dotNetRef.invokeMethodAsync("OnPdfSavePickedAsync", (pick && pick.status) || "");
+            } catch {
+                await dotNetRef.invokeMethodAsync("OnPdfSavePickedAsync", "blocked");
+            } finally {
+                button.dataset.pdfBusy = "";
+            }
+        });
+    },
+
+    /**
+     * Returns and clears the pick opened by the PDF button click.
+     */
+    takePendingSavePick() {
+        const pending = this._pendingSavePick;
+        this._pendingSavePick = null;
+        return pending;
+    },
+
+    /**
+     * Opens a folder picker while the click still has user activation.
+     * Returns status picked, cancelled, blocked, or unsupported, plus folder name and directory when the host reports them.
+     */
+    async pickSaveDirectory() {
+        if (this.pdfSaveHook && typeof this.pdfSaveHook.pickSaveDirectory === "function") {
+            return this.pdfSaveHook.pickSaveDirectory();
+        }
+
+        this._pickedDirectoryHandle = null;
+        this._pendingSavePick = null;
+        if (typeof window.showDirectoryPicker !== "function") {
+            const unsupported = { status: "unsupported", fileName: "", directory: "" };
+            this._pendingSavePick = unsupported;
+            return unsupported;
+        }
+
+        try {
+            this._pickedDirectoryHandle = await window.showDirectoryPicker({
+                id: "spmt4all-pdf",
+                mode: "readwrite"
+            });
+            const location = this.describeSavedDirectory(this._pickedDirectoryHandle);
+            const picked = { status: "picked", fileName: location.fileName, directory: location.directory };
+            this._pendingSavePick = picked;
+            return picked;
+        } catch (error) {
+            this._pickedDirectoryHandle = null;
+            const name = error && error.name ? error.name : "";
+            if (name === "AbortError") {
+                const cancelled = { status: "cancelled", fileName: "", directory: "" };
+                this._pendingSavePick = cancelled;
+                return cancelled;
+            }
+
+            if (name === "SecurityError" || name === "NotAllowedError") {
+                const blocked = { status: "blocked", fileName: "", directory: "" };
+                this._pendingSavePick = blocked;
+                return blocked;
+            }
+
+            throw error;
+        }
+    },
+
+    /**
+     * Reads the chosen folder name. A directory handle does not expose a full path by itself.
+     */
+    describeSavedDirectory(handle) {
+        return { fileName: (handle && handle.name) || "", directory: "" };
+    },
+
+    /**
+     * Normalizes the Blazor file payload to an array.
+     * A class array that JS interop expands can arrive as one file object.
+     */
+    toSaveFileList(files) {
+        if (!files) {
+            return [];
+        }
+
+        if (Array.isArray(files)) {
+            return files;
+        }
+
+        if (files.fileName || files.FileName) {
+            return [files];
+        }
+
+        if (typeof files.length === "number") {
+            return Array.prototype.slice.call(files);
+        }
+
+        return [];
+    },
+
+    /**
+     * Writes each PDF into the folder chosen by pickSaveDirectory.
+     */
+    async writePickedDirectoryFiles(files) {
+        if (this.pdfSaveHook && typeof this.pdfSaveHook.writePickedDirectoryFiles === "function") {
+            return this.pdfSaveHook.writePickedDirectoryFiles(files);
+        }
+
+        const handle = this._pickedDirectoryHandle;
+        if (!handle) {
+            throw new Error("Kein Speicherordner gewählt.");
+        }
+
+        const list = this.toSaveFileList(files);
+        if (list.length === 0) {
+            throw new Error("Keine PDF-Dateien zum Speichern.");
+        }
+
+        try {
+            for (const file of list) {
+                const fileName = (file && (file.fileName || file.FileName)) || "";
+                if (!fileName || fileName.includes("/") || fileName.includes("\\") || fileName.includes("..")) {
+                    throw new Error("Ungültiger Dateiname.");
+                }
+
+                const source = this.toByteArray(file.content || file.Content);
+                const fileHandle = await handle.getFileHandle(fileName, { create: true });
+                const writable = await fileHandle.createWritable();
+                await writable.write(source);
+                await writable.close();
+            }
+        } catch (error) {
+            const name = error && error.name ? error.name : "";
+            if (name === "NotAllowedError" || name === "SecurityError") {
+                throw new Error("In diesen Ordner kann nicht gespeichert werden.");
+            }
+
+            throw error;
+        }
+    },
+
+    /**
+     * Reads the chosen folder name and, after the PDFs were written, the directory when a written file exposes its path.
+     */
+    async resolvePickedDirectory() {
+        if (this.pdfSaveHook && typeof this.pdfSaveHook.resolvePickedDirectory === "function") {
+            return this.pdfSaveHook.resolvePickedDirectory();
+        }
+
+        const handle = this._pickedDirectoryHandle;
+        const fileName = (handle && handle.name) || "";
+        let directory = "";
+        if (!handle || typeof handle.values !== "function") {
+            return { fileName, directory };
+        }
+
+        try {
+            for await (const entry of handle.values()) {
+                if (!entry || entry.kind !== "file" || typeof entry.getFile !== "function") {
+                    continue;
+                }
+
+                const file = await entry.getFile();
+                const fullPath = file && (file.path || file.mozFullPath || "");
+                if (typeof fullPath === "string" && fullPath.length > 0) {
+                    const cut = Math.max(fullPath.lastIndexOf("\\"), fullPath.lastIndexOf("/"));
+                    directory = cut > 0 ? fullPath.slice(0, cut) : "";
+                    if (directory) {
+                        break;
+                    }
+                }
+            }
+        } catch {
+            directory = "";
+        }
+
+        return { fileName, directory };
+    },
+
+    /**
+     * Drops a picked directory handle when writing finishes or content creation fails.
+     */
+    discardPickedDirectory() {
+        this._pickedDirectoryHandle = null;
+    },
+
+    /**
+     * Normalizes Blazor byte payloads to a Uint8Array.
+     */
+    toByteArray(bytes) {
+        if (!bytes) {
+            return new Uint8Array();
+        }
+
+        if (bytes instanceof Uint8Array) {
+            return bytes;
+        }
+
+        if (Array.isArray(bytes)) {
+            return Uint8Array.from(bytes);
+        }
+
+        if (typeof bytes === "string") {
+            const binary = atob(bytes);
+            const source = new Uint8Array(binary.length);
+            for (let index = 0; index < binary.length; index++) {
+                source[index] = binary.charCodeAt(index);
+            }
+
+            return source;
+        }
+
+        return Uint8Array.from(bytes);
+    },
+
+    /**
+     * Hands the file to the regular browser download.
+     */
+    downloadFile(fileName, contentType, bytes) {
+        const blob = new Blob([this.toByteArray(bytes)], { type: contentType || "application/octet-stream" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
     }
 };
 

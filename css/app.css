@@ -1590,6 +1590,9 @@ button.address-block-summary {
 }
 
 .dialog-footer-actions-trailing {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
     margin-left: auto;
 }
 
