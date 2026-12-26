@@ -1435,6 +1435,22 @@ button.address-block-summary {
     font-weight: 600;
 }
 
+.tab-with-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.control-status-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+    vertical-align: middle;
+}
+
 .tab-panel {
     display: flex;
     flex-direction: column;
@@ -2202,4 +2218,43 @@ input[type="checkbox"] {
     border: 1px solid #f59e0b;
     background: #fffbeb;
     color: #92400e;
+}
+
+.control-banner {
+    margin: 0 0 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #86efac;
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.control-banner-hint {
+    border-color: #f59e0b;
+    background: #fffbeb;
+    color: #92400e;
+}
+
+.control-banner-warn {
+    border-color: #dc2626;
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.control-table {
+    width: 100%;
+}
+
+.control-amount {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.control-delta-warn,
+.control-row-warn {
+    color: #991b1b;
+    font-weight: 600;
+}
+
+.control-row-warn {
+    background: #fef2f2;
 }

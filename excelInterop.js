@@ -691,8 +691,18 @@ window.excelInterop = {
     },
 
     /**
+     * Excel E2E: optional Netto delta for Kontrollreport VAL-SC-07.
+     */
+    readE2EInjectControlDiff() {
+        const value = window.__e2eInjectControlDiff;
+        const number = typeof value === "number" ? value : Number(value);
+        return Number.isFinite(number) ? number : null;
+    },
+
+    /**
      * Hands the file to the regular browser download.
      */
+
     downloadFile(fileName, contentType, bytes) {
         const blob = new Blob([this.toByteArray(bytes)], { type: contentType || "application/octet-stream" });
         const url = URL.createObjectURL(blob);
