@@ -325,6 +325,41 @@ html, body {
     vertical-align: top;
 }
 
+.settlement-input-table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+.settlement-input-table .settlement-input-col-key {
+    width: 28%;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    white-space: normal;
+}
+
+.settlement-input-table .settlement-input-col-period {
+    width: 12.5rem;
+    white-space: nowrap;
+}
+
+.settlement-input-table .settlement-input-col-content {
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    overflow: visible;
+    text-overflow: clip;
+}
+
+.settlement-input-table .settlement-input-col-status {
+    width: 6.25rem;
+    white-space: nowrap;
+}
+
+.settlement-input-table .settlement-input-col-action {
+    width: 5.75rem;
+    white-space: nowrap;
+}
+
 button.sort-header {
     background: none;
     border: none;
@@ -591,6 +626,12 @@ button.address-block-summary {
     align-items: center;
     justify-content: center;
     z-index: 1000;
+}
+
+.overlay.settlement-input-overlay {
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 4.75rem 1rem 1rem 1rem;
 }
 
 .overlay-dialog {
