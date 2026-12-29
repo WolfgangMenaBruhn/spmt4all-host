@@ -700,9 +700,28 @@ window.excelInterop = {
     },
 
     /**
+     * Scrolls the active tab of a horizontally scrolling tab bar into view.
+     */
+    scrollActiveTabIntoView(tabBar) {
+        if (!tabBar) {
+            return;
+        }
+
+        const active = tabBar.querySelector(".tab.active");
+        if (!active) {
+            return;
+        }
+
+        const barRect = tabBar.getBoundingClientRect();
+        const tabRect = active.getBoundingClientRect();
+        if (tabRect.left < barRect.left || tabRect.right > barRect.right) {
+            active.scrollIntoView({ inline: "nearest", block: "nearest" });
+        }
+    },
+
+    /**
      * Hands the file to the regular browser download.
      */
-
     downloadFile(fileName, contentType, bytes) {
         const blob = new Blob([this.toByteArray(bytes)], { type: contentType || "application/octet-stream" });
         const url = URL.createObjectURL(blob);

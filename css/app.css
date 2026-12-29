@@ -679,6 +679,29 @@ button.address-block-summary {
 
 .tab-bar-nested {
     margin-top: 0.25rem;
+    align-items: flex-end;
+}
+
+.tab-bar-nested .tab-title,
+.tab-bar-nested .tab-period {
+    display: block;
+    text-align: left;
+}
+
+.tab-bar-nested .tab-period {
+    font-weight: 400;
+}
+
+.tab-bar-nested.tab-bar-scroll {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-width: 100%;
+}
+
+.tab-bar-nested.tab-bar-scroll > .tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
 }
 
 .tab-bar .tab-with-info {
@@ -1657,6 +1680,45 @@ button.address-block-summary {
     flex-shrink: 0;
 }
 
+/* List registers: pin title, tabs, hint, subtabs, and toolbar; only the table scrolls. */
+.dialog-body.dialog-body-list,
+.main-editor-shell > .dialog-body.dialog-body-list {
+    overflow: hidden;
+}
+
+.dialog-body.dialog-body-list > *:not(.tab-panel) {
+    flex-shrink: 0;
+}
+
+.dialog-body.dialog-body-list > .tab-panel {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.dialog-body.dialog-body-list .tab-panel-units,
+.dialog-body.dialog-body-list .tab-panel-list,
+.dialog-body.dialog-body-list .rental-unit-editor-readings {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.dialog-body.dialog-body-list .tab-panel > .tab-bar,
+.dialog-body.dialog-body-list .tab-panel > .toolbar,
+.dialog-body.dialog-body-list .tab-panel > .toolbar-readings-filter,
+.dialog-body.dialog-body-list .tab-panel > label,
+.dialog-body.dialog-body-list .tab-panel > .hint,
+.dialog-body.dialog-body-list .tab-panel > .tab-panel-footer {
+    flex: 0 0 auto;
+}
+
+.dialog-body.dialog-body-list .table-scroll {
+    flex: 1 1 auto;
+    flex-shrink: 1;
+    min-height: 0;
+    overflow: auto;
+}
+
 .dialog-footer {
     flex: 0 0 auto;
     margin-top: auto;
@@ -2292,6 +2354,30 @@ input[type="checkbox"] {
     border: 1px solid #f59e0b;
     background: #fffbeb;
     color: #92400e;
+}
+
+.collapsible-hint-toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.35rem;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+.collapsible-hint-body {
+    margin: 0.35rem 0 0;
+}
+
+.collapsible-hint.hint {
+    margin: 0 0 0.75rem;
 }
 
 .control-banner {
