@@ -414,6 +414,13 @@ button.sort-header:hover {
     white-space: nowrap;
 }
 
+.th-with-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    white-space: nowrap;
+}
+
 .icon-glyph {
     display: inline-block;
     width: 1.15rem;
@@ -721,8 +728,25 @@ button.address-block-summary {
     max-width: min(92rem, 98%);
 }
 
-.tenant-embedded-editor .tenant-unit-table .date-field {
-    min-width: 7rem;
+/* Von / Bis stay as wide as the date plus calendar; leftover table width goes to the other columns. */
+.tenant-unit-table th.tenant-date-col,
+.tenant-unit-table td.tenant-date-col {
+    width: 1%;
+    white-space: nowrap;
+}
+
+.tenant-unit-table .tenant-date-col .date-field {
+    flex-wrap: nowrap;
+    width: max-content;
+    min-width: 0;
+    max-width: none;
+}
+
+.tenant-unit-table .tenant-date-col .date-field input.date-text {
+    flex: 0 0 auto;
+    /* Fits a German date (01.01.2025) and the Bis placeholder unbefristet. */
+    width: calc(11ch + 1.1rem);
+    min-width: calc(11ch + 1.1rem);
 }
 
 .overlay-dialog-help {
