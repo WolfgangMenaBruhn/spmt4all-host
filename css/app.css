@@ -151,6 +151,11 @@ html, body {
     background: #dceeff;
 }
 
+.data-table tr.assignment-current {
+    outline: 2px solid #4c8ed9;
+    outline-offset: -2px;
+}
+
 .toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -633,6 +638,10 @@ button.address-block-summary {
     align-items: center;
     justify-content: center;
     z-index: 1000;
+}
+
+.overlay:has(.confirm-dialog) {
+    z-index: 1200;
 }
 
 .overlay.settlement-input-overlay {
